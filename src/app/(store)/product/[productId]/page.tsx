@@ -27,6 +27,9 @@ const ProductPage = () => {
         setProductInfo(undefined);
         return;
       }
+      if (response.res) {
+        setProductInfo(response.res);
+      }
     };
     getProductFromDB();
   }, [productId, router]);
