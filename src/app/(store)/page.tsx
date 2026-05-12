@@ -1,16 +1,11 @@
 import { Metadata } from "next";
 
 import {
-  CollectionCards,
-  CompanyLogoList,
   HomeCategoryList,
   HomeSlider,
-  LatestBlogPosts,
   TodayDealCards,
   TopSellingProductsList,
-  WideCardRow,
 } from "@/domains/store/homePage/components";
-import { threeSaleCards, twoSaleCards } from "@/domains/store/homePage/constants";
 
 export const metadata: Metadata = {
   title: "Shop-lee - Homepage",
@@ -24,13 +19,8 @@ export default function Home() {
           <HomeCategoryList />
           <HomeSlider />
         </div>
-        <WideCardRow cards={threeSaleCards} />
         <TodayDealCards />
-        <WideCardRow cards={twoSaleCards} />
-        <CollectionCards />
         <TopSellingProductsList />
-        <LatestBlogPosts />
-        <CompanyLogoList />
       </div>
     </div>
   );

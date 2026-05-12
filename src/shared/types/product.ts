@@ -35,8 +35,6 @@ export type TProductBoard = {
   price: number;
   dealDate?: Date;
   dealPrice?: number;
-  specialFeatures?: string[];
-  options?: TProductOption[];
   defaultQuantity: number;
 };
 
@@ -56,14 +54,12 @@ export type TProduct = {
 export type TAddProductFormValues = {
   name: string;
   isAvailable: boolean;
-  specialFeatures: string[];
   brandID: string;
   desc?: string;
   price: string;
   salePrice?: string;
   images: string[];
   categoryID: string;
-  specifications: ProductSpec[];
 };
 
 export type TProductListItem = {
@@ -103,10 +99,7 @@ export type TProductPageInfo = {
   isAvailable: boolean;
   desc: string | null;
   images: string[];
-  optionSets: string[];
-  specialFeatures: string[];
   price: number;
   salePrice: number | null;
-  specifications: TSpecification[];
   path: TPath[];
 };

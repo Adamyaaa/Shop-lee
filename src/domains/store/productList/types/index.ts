@@ -2,7 +2,6 @@ export type TListItem = {
   id: string;
   name: string;
   isAvailable: boolean;
-  specialFeatures: string[];
   images: string[];
   price: number;
   salePrice: number | null;
@@ -32,7 +31,5 @@ export type TListSort = {
 
 export type TPageStatus =
   | "pageLoading"
-  | "filterLoading"
   | "filledProductList"
-  | "filterHasNoProduct"
   | "categoryHasNoProduct";

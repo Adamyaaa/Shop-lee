@@ -3,8 +3,6 @@ export type TCategory = {
   parentID: string | null;
   name: string;
   url: string;
-  iconUrl: string | null;
-  iconSize: number[];
 };
 
 export type TGroupJSON = {

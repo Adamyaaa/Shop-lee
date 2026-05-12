@@ -1,11 +1,9 @@
 "use client";
 
-import { ProductSpec, SpecGroup } from "@prisma/client";
 import { useEffect, useState } from "react";
 
 import { getAllBrands } from "@/actions/brands/brands";
 import { getAllCategoriesJSON } from "@/actions/category/category";
-import { getCategorySpecs } from "@/actions/category/specifications";
 import Button from "@/shared/components/UI/button";
 import DropDownList from "@/shared/components/UI/dropDown";
 import Input from "@/shared/components/UI/input";
@@ -35,8 +33,6 @@ const ProductForm = ({ formValues: props, onChange }: TProps) => {
   const [brandList, setBrandList] = useState<TDropDown[]>([brandListFirstItem]);
   const [selectedCategoryListIndex, setSelectedCategoryListIndex] = useState(0);
   const [selectedBrandListIndex, setSelectedBrandListIndex] = useState(0);
-
-  const [categorySpecs, setCategorySpecs] = useState<SpecGroup[]>([]);
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -98,43 +94,19 @@ const ProductForm = ({ formValues: props, onChange }: TProps) => {
     if (index === 0) {
       onChange({
         ...props,
-        specifications: JSON.parse(JSON.stringify(props.specifications)),
         categoryID: "",
       });
-      setCategorySpecs([]);
     } else {
-      getSpecGroup(categoryList[index].value);
+      onChange({
+        ...props,
+        categoryID: categoryList[index].value,
+      });
     }
   };
 
   const handleBrandChange = (index: number) => {
     setSelectedBrandListIndex(index);
     onChange({ ...props, brandID: brandList[index].value });
-  };
-
-  const getSpecGroup = async (categoryID: string) => {
-    const response = await getCategorySpecs(categoryID);
-    if (response.res) {
-      const specArray: ProductSpec[] = [];
-      response.res.forEach((item) => {
-        specArray.push({
-          specGroupID: item.id,
-          specValues: item.specs.map(() => ""),
-        });
-      });
-      onChange({
-        ...props,
-        specifications: JSON.parse(JSON.stringify(specArray)),
-        categoryID: categoryID,
-      });
-      setCategorySpecs(response.res);
-    }
-  };
-
-  const handleSpecialFeatureChange = (index: number, value: string) => {
-    const newArray = [...props.specialFeatures];
-    newArray[index] = value;
-    onChange({ ...props, specialFeatures: newArray });
   };
 
   return (
@@ -170,26 +142,7 @@ const ProductForm = ({ formValues: props, onChange }: TProps) => {
             placeholder="Short Description..."
           />
         </div>
-        <div className="flex items-center justify-between">
-          <span>Special Features:</span>
-          <div className="flex flex-col gap-2 mr-6">
-            <Input
-              type="text"
-              value={props.specialFeatures[0]}
-              onChange={(e) => handleSpecialFeatureChange(0, e.currentTarget.value)}
-            />
-            <Input
-              type="text"
-              value={props.specialFeatures[1]}
-              onChange={(e) => handleSpecialFeatureChange(1, e.currentTarget.value)}
-            />
-            <Input
-              type="text"
-              value={props.specialFeatures[2]}
-              onChange={(e) => handleSpecialFeatureChange(2, e.currentTarget.value)}
-            />
-          </div>
-        </div>
+
         <div className="flex items-center justify-between">
           <span>Price:</span>
           <Input
@@ -296,41 +249,6 @@ const ProductForm = ({ formValues: props, onChange }: TProps) => {
             selectedIndex={selectedCategoryListIndex}
             onChange={handleCategoryChange}
           />
-        </div>
-      </div>
-      <div className="mt-5 border-t border-gray-200 w-full h-auto py-4 flex flex-col">
-        <span className="text-base mb-4">Specifications:</span>
-        <div className="flex-grow flex flex-col items-start gap-4 mb-6">
-          {categorySpecs.length ? (
-            <>
-              {categorySpecs.map((specGroup, groupIndex) => (
-                <div className="w-full flex flex-col p-3 rounded-md border border-gray-300" key={specGroup.id}>
-                  <span className="w-full pb-3 mb-3 border-b border-gray-200">{specGroup.title}</span>
-                  <>
-                    {specGroup.specs.map((spec, specIndex) => (
-                      <div
-                        className="w-full flex items-center justify-between p-2 pl-4 rounded-md transition-colors duration-600 hover:bg-gray-100"
-                        key={specIndex}
-                      >
-                        <span>{spec}</span>
-                        <Input
-                          type="text"
-                          className="w-[200px]"
-                          value={props.specifications[groupIndex]?.specValues[specIndex]}
-                          onChange={(e) => {
-                            props.specifications[groupIndex].specValues[specIndex] = e.currentTarget.value;
-                            onChange({ ...props });
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </>
-                </div>
-              ))}
-            </>
-          ) : (
-            <span>Can not Find! </span>
-          )}
         </div>
       </div>
     </div>

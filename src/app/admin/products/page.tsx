@@ -12,14 +12,12 @@ import { TAddProductFormValues, TProductListItem } from "@/shared/types/product"
 const initialForm: TAddProductFormValues = {
   name: "",
   brandID: "",
-  specialFeatures: ["", "", ""],
   isAvailable: false,
   desc: "",
   price: "",
   salePrice: "",
   images: [],
   categoryID: "",
-  specifications: [],
 };
 
 const AdminProducts = () => {

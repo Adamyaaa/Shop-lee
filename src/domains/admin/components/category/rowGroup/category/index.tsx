@@ -14,7 +14,6 @@ import Button from "@/shared/components/UI/button";
 import Popup from "@/shared/components/UI/popup";
 
 import AddCategory from "../addCategory";
-import CategoryOptions from "../categoryOptions";
 
 type TProps = {
   data: TGetAllCategories;
@@ -26,8 +25,6 @@ const initialCategory: TAddCategory = {
   parentID: null,
   name: "",
   url: "",
-  iconSize: [],
-  iconUrl: null,
 };
 
 type TEditSubCat = {
@@ -45,7 +42,6 @@ let selectedSubCategory: TEditSubCat = {
 const Category = ({ onReset, data, subCategories }: TProps) => {
   const { id: categoryID, name: categoryName, url: categoryUrl } = data;
 
-  const [showOptions, setShowOptions] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -56,7 +52,7 @@ const Category = ({ onReset, data, subCategories }: TProps) => {
   const [showSubEdit, setShowSubEdit] = useState(false);
   const [showSubDelete, setShowSubDelete] = useState(false);
 
-  const [showSubOptions, setShowSubOptions] = useState(false);
+
 
   const [addSubCategoryData, setAddSubCategoryData] = useState<TAddCategory>({
     ...initialCategory,
@@ -76,7 +72,7 @@ const Category = ({ onReset, data, subCategories }: TProps) => {
       return;
     }
 
-    const updatedData: TUpdateCategory = { id: categoryID, iconSize: [] };
+    const updatedData: TUpdateCategory = { id: categoryID };
 
     if (editCategoryData.name !== categoryName) updatedData.name = editCategoryData.name;
     if (editCategoryData.url !== categoryUrl) updatedData.url = editCategoryData.url;
@@ -170,7 +166,6 @@ const Category = ({ onReset, data, subCategories }: TProps) => {
 
     const updatedData: TUpdateCategory = {
       id: selectedSubCategory.id,
-      iconSize: [],
     };
     if (editSubCatData.name !== selectedSubCategory.name) updatedData.name = editSubCatData.name;
     if (editSubCatData.url !== selectedSubCategory.url) updatedData.url = editSubCatData.url;
@@ -216,20 +211,13 @@ const Category = ({ onReset, data, subCategories }: TProps) => {
     }
   };
 
-  // --------------- OPTIONS SECTION ---------------
-  const handleShowSubCatOptions = (data: TEditSubCat) => {
-    selectedSubCategory = { ...data };
-    setShowSubOptions(true);
-  };
+
 
   return (
     <div className="flex flex-col border border-gray-200 mb-2 rounded-md [&:nth-child(2n-1)]:bg-gray-100">
       <div className="flex items-center justify-between p-2.5 pl-6">
         <span className="inline-block w-[200px] text-gray-800 text-sm">{categoryName}</span>
         <div className="flex">
-          <Button className="ml-2" onClick={() => setShowOptions(true)}>
-            Options
-          </Button>
           <Button className="ml-2" onClick={() => setShowAddSubCategory(true)}>
             + Add Sub Category
           </Button>
@@ -248,17 +236,6 @@ const Category = ({ onReset, data, subCategories }: TProps) => {
           {subCategories?.map((subCat) => (
             <div className="flex justify-between items-center mr-2 mb-2 ml-8" key={subCat.id}>
               <span className="inline-block w-[200px] text-gray-600 text-sm">{subCat.name}</span>
-              <Button
-                onClick={() =>
-                  handleShowSubCatOptions({
-                    id: subCat.id,
-                    name: subCat.name,
-                    url: "",
-                  })
-                }
-              >
-                Options
-              </Button>
               <div className="flex gap-2">
                 <Button
                   onClick={() =>
@@ -348,25 +325,7 @@ const Category = ({ onReset, data, subCategories }: TProps) => {
           onSubmit={() => handleDeleteSubCat()}
         />
       )}
-      {/* --------------- OPTIONS SECTION --------------- */}
-      {showOptions && (
-        <Popup
-          content={<CategoryOptions categoryID={categoryID} categoryName={categoryName} />}
-          isLoading={isLoading}
-          onCancel={() => setShowOptions(false)}
-          onClose={() => setShowOptions(false)}
-          onSubmit={() => setShowOptions(false)}
-        />
-      )}
-      {showSubOptions && (
-        <Popup
-          content={<CategoryOptions categoryID={selectedSubCategory.id} categoryName={selectedSubCategory.name} />}
-          isLoading={isLoading}
-          onCancel={() => setShowSubOptions(false)}
-          onClose={() => setShowSubOptions(false)}
-          onSubmit={() => setShowSubOptions(false)}
-        />
-      )}
+
     </div>
   );
 };

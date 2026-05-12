@@ -10,7 +10,7 @@ import Gallery from "@/domains/product/components/gallery";
 import ProductBoard from "@/domains/product/components/productBoard";
 import ProductCard from "@/domains/product/components/productCard";
 import { TopProducts } from "@/domains/product/constants";
-import { LikeIcon, MinusIcon } from "@/shared/components/icons/svgIcons";
+import { LikeIcon } from "@/shared/components/icons/svgIcons";
 import { SK_Box } from "@/shared/components/UI/skeleton";
 import { TProductPageInfo } from "@/shared/types/product";
 
@@ -78,7 +78,6 @@ const ProductPage = () => {
                   price: productInfo.price,
                   dealPrice: productInfo.salePrice || undefined,
                   shortDesc: productInfo.desc || "",
-                  specialFeatures: productInfo.specialFeatures,
                 }}
               />
             ) : (
@@ -102,62 +101,6 @@ const ProductPage = () => {
         </div>
         <div className="w-full h-auto flex gap-12 mt-10">
           <div className="w-full flex flex-col">
-            {/* ----------------- SPECIFICATION SECTION ----------------- */}
-            <div className="w-full mb-[100px]">
-              <h2 className="font-light block text-2xl text-gray-900 py-5 border-b border-gray-300">Specification</h2>
-              {productInfo ? (
-                productInfo.specifications.map((spec, index) => (
-                  <section key={index} className="w-full py-5 border-b border-gray-300">
-                    <div className="flex items-center w-full">
-                      <button className="size-8 inline-block relative border-none bg-white rounded-sm hover:bg-gray-200">
-                        <MinusIcon width={12} className="absolute top-3.5 left-2.5 stroke-gray-700" />
-                      </button>
-                      <h3 className="ml-3 inline-block text-gray-700">{spec.groupName}</h3>
-                    </div>
-                    {spec.specs.map((row, index) => (
-                      <div
-                        key={index}
-                        className="w-full pt-3 flex items-stretch bg-white text-sm rounded-lg hover:bg-gray-100"
-                      >
-                        <div className="min-w-[160px] flex items-start ml-[42px] text-gray-500">
-                          <span>{row.name}</span>
-                        </div>
-                        <div className="font-medium text-gray-800">
-                          <span key={index} className="block leading-5 min-h-8 h-auto">
-                            {row.value}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </section>
-                ))
-              ) : (
-                <>
-                  <div className="flex flex-col mt-4 mb-16 gap-4">
-                    <SK_Box width="200px" height="30px" />
-                    <div className={"flex gap-5 items-center ml-10"}>
-                      <SK_Box width="10%" height="20px" />
-                      <SK_Box width="40%" height="16px" />
-                    </div>
-                    <div className={"flex gap-5 items-center ml-10"}>
-                      <SK_Box width="10%" height="20px" />
-                      <SK_Box width="40%" height="16px" />
-                    </div>
-                  </div>
-                  <div className="flex flex-col mt-4 mb-16 gap-4">
-                    <SK_Box width="200px" height="30px" />
-                    <div className={"flex gap-5 items-center ml-10"}>
-                      <SK_Box width="10%" height="20px" />
-                      <SK_Box width="40%" height="16px" />
-                    </div>
-                    <div className={"flex gap-5 items-center ml-10"}>
-                      <SK_Box width="10%" height="20px" />
-                      <SK_Box width="40%" height="16px" />
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
 
             {/* ----------------- USER REVIEWS ----------------- */}
             <div className="flex flex-col w-full h-auto">
@@ -214,7 +157,6 @@ const ProductPage = () => {
                 imgUrl={product.imgUrl}
                 name={product.name}
                 price={product.price}
-                specs={product.specs}
                 url={product.url}
                 dealPrice={product.dealPrice}
                 staticWidth

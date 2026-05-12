@@ -1,9 +1,8 @@
-import { NameValue, OptionSetType, PageType } from "@prisma/client";
+
 
 export type TProductCard = {
   name: string;
   isAvailable?: boolean;
-  specs: string[];
   price: number;
   dealPrice?: number;
   imgUrl: [string, string];
@@ -44,35 +43,4 @@ export type TCategory = {
   iconSize: [number, number];
   url: string;
   subCategories?: TSubCategory[];
-};
-
-export type TOptionSet = {
-  id: string;
-  name: string;
-  options: NameValue[];
-  type: OptionSetType;
-};
-
-export type TSingleOption = {
-  optionSetID: string;
-  name: string;
-  value: string;
-};
-
-export type TSpecGroup = {
-  id: string;
-  title: string;
-  specs: string[];
-};
-
-export type TSingleSpec = {
-  specGroupID: string;
-  value: string;
-};
-
-export type TAddPageVisit = {
-  pageType: PageType;
-  pagePath?: string;
-  productID?: string;
-  deviceResolution?: string;
 };

@@ -19,14 +19,6 @@ const CategoryListItem = ({ categoryData, className }: TProps) => {
       )}
     >
       <Link href={"/list/" + group.url} className="text-gray-700 transition-colors duration-300 hover:text-gray-900">
-        <div className="w-7 inline-block">
-          <Image
-            src={"/icons/" + group.iconUrl + ".svg"}
-            alt={group.name}
-            width={group.iconSize[0]}
-            height={group.iconSize[1]}
-          />
-        </div>
         {group.name}
       </Link>
       <div>

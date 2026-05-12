@@ -152,7 +152,6 @@ const getProductsByCategories = async (categories: string[], sortData: TListSort
         name: true,
         price: true,
         salePrice: true,
-        specialFeatures: true,
         isAvailable: true,
       },
       orderBy: {

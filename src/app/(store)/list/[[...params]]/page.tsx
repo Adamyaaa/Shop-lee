@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 import { getList } from "@/actions/list/listServices";
 import ProductCard from "@/domains/product/components/productCard";
 import { ProductListSkeleton } from "@/domains/store/productList/components";
-import Filters from "@/domains/store/productList/components/filters";
 import NoItem from "@/domains/store/productList/components/noItem";
 import { DEFAULT_FILTERS, SORT_DATA, sortDropdownData } from "@/domains/store/productList/constants";
 import { TFilterBrands, TFilters, TListItem } from "@/domains/store/productList/types";
@@ -30,13 +29,6 @@ const ListPage = () => {
   const [subCategories, setSubCategories] = useState<TProductPath[]>([]);
 
   const [sortIndex, setSortIndex] = useState(0);
-  const [showFilters, setShowFilters] = useState(false);
-  const [isFilterApplied, setIsFilterApplied] = useState(false);
-  const [filters, setFilters] = useState<TFilters>(DEFAULT_FILTERS);
-  const [appliedFilters, setAppliedFilters] = useState<TFilters>({
-    ...DEFAULT_FILTERS,
-    priceMinMax: [...DEFAULT_FILTERS.priceMinMax],
-  });
 
   const [isListLoading, setIsListLoading] = useState(true);
 
@@ -44,42 +36,26 @@ const ListPage = () => {
     const getProductsList = async () => {
       setIsListLoading(true);
 
-      const response = await getList(pathName, SORT_DATA[sortIndex], appliedFilters);
+      const response = await getList(pathName, SORT_DATA[sortIndex], DEFAULT_FILTERS);
       if (response.error || !response.products || !response.subCategories) {
         setProductList([]);
         setIsListLoading(false);
         return;
       }
 
-      if (isFilterApplied) {
-        setFilters(appliedFilters);
-        setProductList(response.products);
-      } else {
-        const filtersFromDB = getFiltersFromProductList(response.products);
-        setFilters(filtersFromDB);
-        setSubCategories(response.subCategories);
-        setProductList(response.products);
-      }
+      setSubCategories(response.subCategories);
+      setProductList(response.products);
 
       setIsListLoading(false);
     };
 
     getProductsList();
-  }, [router, pathName, sortIndex, appliedFilters, isFilterApplied]);
+  }, [router, pathName, sortIndex]);
 
   if (!params || !params.length) router.push("/");
 
   const handleSortChange = (newIndex: number) => {
     setSortIndex(newIndex);
-  };
-
-  const toggleFiltersWindow = (visibility: boolean) => {
-    setShowFilters(visibility);
-    if (visibility) {
-      document.documentElement.classList.add("noScroll");
-    } else {
-      document.documentElement.classList.remove("noScroll");
-    }
   };
 
   const getPageHeader = () => {
@@ -99,55 +75,14 @@ const ListPage = () => {
     return link;
   };
 
-  const handleBrandChange = (index: number) => {
-    const newBrandList = JSON.parse(JSON.stringify(filters.brands));
-    newBrandList[index].isSelected = !newBrandList[index].isSelected;
-    setFilters({ ...filters, brands: newBrandList });
-  };
 
-  const defineFilterChangeStatus = () => {
-    if (appliedFilters.stockStatus !== filters.stockStatus) return false;
-
-    if (JSON.stringify(appliedFilters.brands) !== JSON.stringify(filters.brands)) return false;
-
-    if (JSON.stringify(appliedFilters.priceMinMax) !== JSON.stringify(filters.priceMinMax)) return false;
-
-    return true;
-  };
-  const isFilterChanged: boolean = defineFilterChangeStatus();
-  const handleApplyFilter = () => {
-    const newFilter: TFilters = {
-      brands: JSON.parse(JSON.stringify(filters.brands)),
-      priceMinMax: [...filters.priceMinMax],
-      stockStatus: filters.stockStatus,
-      priceMinMaxLimitation: [...filters.priceMinMaxLimitation],
-    };
-    setIsFilterApplied(true);
-    setAppliedFilters(newFilter);
-  };
-
-  const handleResetFilters = () => {
-    const newBrands: TFilterBrands[] = [];
-    filters.brands.forEach((b) => newBrands.push({ id: b.id, name: b.name, isSelected: true }));
-    const newFilter: TFilters = {
-      brands: newBrands,
-      priceMinMax: [...filters.priceMinMaxLimitation],
-      stockStatus: "all",
-      priceMinMaxLimitation: [...filters.priceMinMaxLimitation],
-    };
-    setIsFilterApplied(false);
-    setAppliedFilters(newFilter);
-  };
 
   const getPageStatus = (): TPageStatus => {
     if (isListLoading) {
-      if (isFilterApplied) return "filterLoading";
       return "pageLoading";
     }
 
     if (productList.length > 0) return "filledProductList";
-
-    if (isFilterApplied) return "filterHasNoProduct";
 
     return "categoryHasNoProduct";
   };
@@ -174,21 +109,12 @@ const ListPage = () => {
             price={product.price}
             isAvailable={product.isAvailable}
             dealPrice={product.salePrice || undefined}
-            specs={product.specialFeatures}
             url={"/product/" + product.id}
           />
         ))}
       </div>
     ),
     categoryHasNoProduct: <NoItem pageHeader={getPageHeader()} />,
-    filterHasNoProduct: (
-      <div className="flex flex-col items-center justify-center text-sm min-h-[400px] gap-4">
-        <span> There is no product!</span>
-        <Button onClick={handleResetFilters} className="w-[200px]">
-          Reset Filters
-        </Button>
-      </div>
-    ),
   }[currentPageStatus];
 
   return (
@@ -233,26 +159,10 @@ const ListPage = () => {
         </div>
       </div>
       <div className="storeContainer flex flex-col">
-        <div className="flex visible lg:hidden w-full mt-3 px-3 justify-between">
-          <button
-            className="border border-gray-200 rounded-md cursor-pointer pr-5 py-2 pl-8 bg-white text-gray-700 text-sm tracking-[1px] bg-[url('/icons/filterIcon.svg')] bg-no-repeat bg-[position:10px_center] transition-all duration-300 hover:bg-gray-100 hover:border-gray-300 active:bg-gray-200 active:border-gray-400"
-            onClick={() => toggleFiltersWindow(true)}
-          >
-            FILTERS
-          </button>
+        <div className="flex visible lg:hidden w-full mt-3 px-3 justify-end">
           <DropDownList data={sortDropdownData} width="180px" selectedIndex={sortIndex} onChange={handleSortChange} />
         </div>
         <div className="w-full flex pt-3 lg:mt-9 md:pt-2">
-          <Filters
-            onToggleWindow={toggleFiltersWindow}
-            showFilters={showFilters}
-            filters={filters}
-            onFilterChange={setFilters}
-            onBrandChange={handleBrandChange}
-            isFilterChanged={isFilterChanged}
-            onApplyFilter={handleApplyFilter}
-            pageStatus={currentPageStatus}
-          />
           <div className="flex-grow flex flex-col ml-0 2xl:ml-4 lg:ml-3">
             <div className="w-full items-center text-sm mb-5 ml-3 hidden lg:flex">
               <Image src={"/icons/sortIcon.svg"} alt="Sort" width={16} height={12} className="mr-3" />
