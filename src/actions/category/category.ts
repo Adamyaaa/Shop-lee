@@ -4,7 +4,7 @@ import { z } from "zod";
 import { db } from "@/shared/lib/db";
 import { TCategory, TGroupJSON } from "@/shared/types/categories";
 
-const GetAllCategories = z.object({
+export const GetAllCategories = z.object({
   id: z.string(),
   parentID: z.string().min(6).nullable(),
   name: z.string().min(3),

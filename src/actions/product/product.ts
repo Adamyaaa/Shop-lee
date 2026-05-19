@@ -9,7 +9,6 @@ import {
   TPath,
   TProductListItem,
   TProductPageInfo,
-  TSpecification,
 } from "@/shared/types/product";
 
 const ValidateAddProduct = z.object({

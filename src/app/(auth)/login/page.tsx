@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useState } from "react";
-import Link from "next/link";
+
 import Button from "@/shared/components/UI/button";
 
 const Login = () => {
@@ -38,8 +39,9 @@ const Login = () => {
       } else {
         setError("An unexpected error occurred.");
       }
-    } catch (err: any) {
-      setError(err.message || "Something went wrong.");
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Something went wrong.";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -90,7 +92,7 @@ const Login = () => {
         )}
 
         <div className="text-center text-xs text-gray-500 mt-2">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link href="/signup" className="text-blue-500 font-semibold hover:underline">
             Sign Up
           </Link>

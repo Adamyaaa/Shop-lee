@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
+import { useRef } from "react";
 
 import { ProfileIcon } from "@/shared/components/icons/svgIcons";
 import Button from "@/shared/components/UI/button";

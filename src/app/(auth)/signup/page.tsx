@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useState } from "react";
-import Link from "next/link";
+
 import { registerUser } from "@/actions/auth/register";
 import Button from "@/shared/components/UI/button";
 
@@ -60,8 +61,9 @@ const SignUp = () => {
         setError(loginCallback?.error || "Registered successfully, but failed to log in automatically. Please log in manually.");
         setLoading(false);
       }
-    } catch (e: any) {
-      setError(e.message || "An unexpected error occurred.");
+    } catch (e) {
+      const errorMessage = e instanceof Error ? e.message : "An unexpected error occurred.";
+      setError(errorMessage);
       setLoading(false);
     }
   };

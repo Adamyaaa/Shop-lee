@@ -1,9 +1,10 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState, Suspense } from "react";
+
 import { searchProducts } from "@/actions/product/product";
 import ProductCard from "@/domains/product/components/productCard";
 import { ProductListSkeleton } from "@/domains/store/productList/components";
@@ -79,7 +80,7 @@ const SearchResultsContent = () => {
         <h1 className="text-2xl font-semibold text-gray-800 tracking-tight">
           {query ? (
             <>
-              Search Results for <span className="text-blue-500">"{query}"</span>
+              Search Results for <span className="text-blue-500">&quot;{query}&quot;</span>
             </>
           ) : (
             "Search Shop-lee"

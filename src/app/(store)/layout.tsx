@@ -1,6 +1,7 @@
 "use client";
-import { Provider } from "react-redux";
 import { SessionProvider } from "next-auth/react";
+import { Provider } from "react-redux";
+
 import StoreNavBar from "@/domains/store/shared/components/navbar";
 import { shoppingCartStore } from "@/store/shoppingCart";
 

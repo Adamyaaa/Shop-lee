@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+
 import { db } from "@/shared/lib/db";
 
 const RegisterSchema = z.object({
@@ -35,7 +36,8 @@ export const registerUser = async (data: z.infer<typeof RegisterSchema>) => {
     });
 
     return { res: { name: newUser.name, email: newUser.email } };
-  } catch (error: any) {
-    return { error: error.message || "Something went wrong during registration." };
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : "Something went wrong during registration.";
+    return { error: errorMessage };
   }
 };
