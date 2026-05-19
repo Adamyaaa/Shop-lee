@@ -1,8 +1,9 @@
 "use client";
+
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useState } from "react";
-
+import Link from "next/link";
 import Button from "@/shared/components/UI/button";
 
 const Login = () => {
@@ -14,45 +15,86 @@ const Login = () => {
     password: "",
   });
 
-  const handleLogin = async () => {
-    setLoading(true);
-    signIn("credentials", {
-      ...loginData,
-      redirect: false,
-    })
-      .then((callback) => {
-        if (callback?.ok) {
-          router.push("/admin");
-        }
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!loginData.email || !loginData.password) {
+      setError("Please fill in all fields.");
+      return;
+    }
 
-        if (callback?.error) {
-          setError(callback.error);
-        }
-      })
-      .finally(() => {
-        setLoading(false);
+    setLoading(true);
+    setError("");
+
+    try {
+      const callback = await signIn("credentials", {
+        ...loginData,
+        redirect: false,
       });
+
+      if (callback?.ok) {
+        router.push("/admin");
+      } else if (callback?.error) {
+        setError(callback.error || "Invalid email or password.");
+      } else {
+        setError("An unexpected error occurred.");
+      }
+    } catch (err: any) {
+      setError(err.message || "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="flex flex-col w-screen justify-center items-center h-screen bg-gray-200">
-      <div className="w-5/6 lg:w-[600px] p-6 rounded-lg drop-shadow-md flex flex-col gap-4 bg-white">
-        <input
-          type="text"
-          value={loginData.email}
-          className="border border-gray-200 rounded-md p-2"
-          onChange={(e) => setLoginData({ ...loginData, email: e.currentTarget.value })}
-        />
-        <input
-          type="password"
-          value={loginData.password}
-          className="border border-gray-200 rounded-md p-2"
-          onChange={(e) => setLoginData({ ...loginData, password: e.currentTarget.value })}
-        />
-        <Button onClick={handleLogin} disabled={loading}>
-          {loading ? "Loading..." : "Login"}
-        </Button>
-        <span style={{ color: "red" }}>{error}</span>
+      <div className="w-5/6 lg:w-[450px] p-8 rounded-2xl shadow-md flex flex-col gap-5 bg-white border border-gray-200">
+        <div className="flex flex-col gap-1 text-center mb-2">
+          <h2 className="text-2xl font-bold text-gray-800 tracking-tight">Welcome Back</h2>
+          <p className="text-sm text-gray-500">Sign in to your Shop-lee account</p>
+        </div>
+
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-semibold text-gray-600">Email Address</label>
+            <input
+              type="email"
+              required
+              placeholder="john@example.com"
+              value={loginData.email}
+              className="border border-gray-200 rounded-lg p-2.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-gray-800 transition-all"
+              onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-semibold text-gray-600">Password</label>
+            <input
+              type="password"
+              required
+              placeholder="••••••••"
+              value={loginData.password}
+              className="border border-gray-200 rounded-lg p-2.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-gray-800 transition-all"
+              onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+            />
+          </div>
+
+          <Button type="submit" disabled={loading} className="mt-2 w-full py-2.5">
+            {loading ? "Signing In..." : "Sign In"}
+          </Button>
+        </form>
+
+        {error && (
+          <div className="text-red-600 text-xs px-3 py-2 rounded-lg text-center font-medium bg-red-50 border border-red-100">
+            {error}
+          </div>
+        )}
+
+        <div className="text-center text-xs text-gray-500 mt-2">
+          Don't have an account?{" "}
+          <Link href="/signup" className="text-blue-500 font-semibold hover:underline">
+            Sign Up
+          </Link>
+        </div>
       </div>
     </div>
   );

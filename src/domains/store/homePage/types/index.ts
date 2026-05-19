@@ -1,2 +1,1 @@
-export * from "./wideCard";
-export * from "./collection";
+// No homepage types needed anymore

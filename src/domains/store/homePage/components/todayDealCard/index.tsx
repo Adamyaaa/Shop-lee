@@ -23,7 +23,6 @@ export const TodayDealCards = () => {
             oldPrice={deal.price}
             newPrice={deal.dealPrice}
             image={deal.imgUrl}
-            spec={deal.specs}
             dealEndTime={deal.dealDate}
             url={deal.url}
             key={index}

@@ -1,4 +1,3 @@
-import { ProductSpec } from "@prisma/client";
 
 export type TUserReview = {
   userName: string;

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { cn } from "@/shared/utils/styling";
 
@@ -23,7 +24,16 @@ const NAVBAR_ITEMS = [
 ];
 
 const StoreNavBar = () => {
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
   const [hideNavbar, setHideNavbar] = useState(false);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
 
   useEffect(() => {
     let prevPositionY = 0;
@@ -58,20 +68,23 @@ const StoreNavBar = () => {
           <Link href={"/"} className="mr-0 xl:mr-20 lg:mr-10">
             <span className="text-2xl font-bold text-gray-800 tracking-tight">Shop<span className="text-blue-500">-lee</span></span>
           </Link>
-          <div className="h-11 relative flex-1 mx-6 sm:mx-10">
+          <form onSubmit={handleSearchSubmit} className="h-11 relative flex-1 mx-6 sm:mx-10">
             <input
               type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="text-gray-800 hidden sm:block pl-4 size-full border-gray-300 focus:border-gray-500 border rounded-lg outline-gray-500 sm:pl-12"
-              placeholder="Search"
+              placeholder="Search products..."
             />
-            <Image
-              src="/icons/searchIcon.svg"
-              width={16}
-              height={16}
-              alt="Search"
-              className="absolute top-3.5 left-5 hidden sm:block"
-            />
-          </div>
+            <button type="submit" className="absolute top-3.5 left-5 hidden sm:block p-0 bg-transparent border-0 cursor-pointer">
+              <Image
+                src="/icons/searchIcon.svg"
+                width={16}
+                height={16}
+                alt="Search"
+              />
+            </button>
+          </form>
           <div className="text-gray-500 flex pr-2 md:pr-0">
             <NavBarProfile />
             <NavBarFavorite />

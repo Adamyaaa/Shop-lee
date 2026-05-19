@@ -202,3 +202,55 @@ const getPathByCategoryID = async (categoryID: string, parentID: string | null) 
     return null;
   }
 };
+
+export const searchProducts = async (query: string) => {
+  if (!query || query.trim() === "") return { res: [] };
+  try {
+    const result = await db.product.findMany({
+      where: {
+        OR: [
+          {
+            name: {
+              contains: query,
+              mode: "insensitive",
+            },
+          },
+          {
+            desc: {
+              contains: query,
+              mode: "insensitive",
+            },
+          },
+          {
+            brand: {
+              name: {
+                contains: query,
+                mode: "insensitive",
+              },
+            },
+          },
+          {
+            category: {
+              name: {
+                contains: query,
+                mode: "insensitive",
+              },
+            },
+          },
+        ],
+      },
+      select: {
+        id: true,
+        images: true,
+        name: true,
+        price: true,
+        salePrice: true,
+        isAvailable: true,
+      },
+    });
+    return { res: result };
+  } catch (error) {
+    return { error: JSON.stringify(error) };
+  }
+};
+

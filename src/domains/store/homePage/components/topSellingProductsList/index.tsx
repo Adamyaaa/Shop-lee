@@ -16,7 +16,6 @@ export const TopSellingProductsList = () => {
             name={product.name}
             imgUrl={product.imgUrl}
             price={product.price}
-            specs={product.specs}
             url={product.url}
             dealPrice={product.dealPrice}
             key={index}
